@@ -2,7 +2,7 @@
 
 > Professional Meta Ads reports powered by AI insights – Generate polished, branded reports in seconds.
 
-**Version:** 1.1.1  |  **Status:** Production Ready  |  **Chrome Web Store:** Ready for submission
+**Version:** 1.1.1  
 
 ---
 
