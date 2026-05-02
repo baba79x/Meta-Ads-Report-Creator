@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grww Meta Report Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <header class="settings-header">
+      <h1>Settings</h1>
+      <p class="eyebrow">Configure your Grww Meta Report Creator</p>
+    </header>
+
+    <!-- Brand Identity Section -->
+    <section class="settings-section">
+      <h2 class="section-title"><span>Brand </span><span class="faded">Identity</span></h2>
+      
+      <div class="form-group">
+        <label>Logo Upload (PNG/SVG, max 1MB)</label>
+        <div class="logo-upload">
+          <div id="logoPreview" class="logo-preview">
+            <img id="logoImg" src="../assets/placeholder-logo.svg" alt="Logo">
+          </div>
+          <input type="file" id="logoInput" accept="image/png,image/svg+xml" style="display:none;">
+          <button class="btn-secondary" id="uploadLogoBtn">Choose File</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Agency Name</label>
+        <input type="text" id="agencyName" placeholder="Your Agency Name" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Tagline</label>
+        <input type="text" id="tagline" placeholder="Digital Marketing Solutions" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Website URL</label>
+        <input type="url" id="website" placeholder="www.example.com" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Contact Email</label>
+        <input type="email" id="email" placeholder="hello@example.com" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+1 (555) 000-0000" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Report Footer Note (Optional)</label>
+        <textarea id="footerNote" class="input-field" rows="2" placeholder="Additional note for report footer"></textarea>
+      </div>
+    </section>
+
+    <!-- API Configuration Section -->
+    <section class="settings-section">
+      <h2 class="section-title"><span>AI Provider </span><span class="faded">Configuration</span></h2>
+
+      <div class="form-group">
+        <label>AI Provider</label>
+        <select id="providerSelect" class="input-field">
+          <option value="digitalocean">DigitalOcean AI</option>
+          <option value="openrouter">OpenRouter (Many Free Models)</option>
+          <option value="nvidia">NVIDIA NIM</option>
+          <option value="groq">Groq (Ultra-fast)</option>
+          <option value="together">Together AI</option>
+          <option value="kimi">Kimi K2 (Moonshot AI)</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="custom">Custom Endpoint</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="customEndpointGroup" style="display:none;">
+        <label>Custom API Endpoint URL</label>
+        <input type="url" id="customEndpoint" class="input-field" placeholder="https://your-endpoint.com/v1/chat/completions">
+      </div>
+
+      <div class="form-group">
+        <label id="apiKeyLabel">API Key</label>
+        <div class="api-key-group">
+          <input type="password" id="apiKey" placeholder="sk_..." class="input-field" style="flex:1;">
+          <button id="toggleApiKeyBtn" class="btn-icon" title="Show/Hide">👁</button>
+        </div>
+        <p id="apiKeyHint" style="font-size:11px; color:var(--muted); margin-top:6px;"></p>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <select id="model" class="input-field"></select>
+        <input type="text" id="modelCustom" class="input-field" style="display:none; margin-top:8px;" placeholder="e.g. qwen/qwen3-235b-a22b:free">
+      </div>
+
+      <button id="testConnectionBtn" class="btn-secondary">Test Connection</button>
+      <div id="testResult" class="test-result" style="display:none;"></div>
+    </section>
+
+    <!-- AI Usage & Cost Tracking Section -->
+    <section class="settings-section">
+      <h2 class="section-title"><span>AI Usage </span><span class="faded">& Cost Tracking</span></h2>
+      
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Cost per 1M Input Tokens ($)</label>
+          <input type="number" id="inputRate" step="0.001" min="0" placeholder="e.g. 0.15" class="input-field">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Cost per 1M Output Tokens ($)</label>
+          <input type="number" id="outputRate" step="0.001" min="0" placeholder="e.g. 0.60" class="input-field">
+        </div>
+      </div>
+
+      <div style="background: rgba(0,0,0,0.02); border: 1px solid var(--subtle); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom: 8px;">
+          <span style="font-size:12px; color:var(--muted);">Total Input Tokens:</span>
+          <span id="statInputTokens" style="font-size:12px; font-weight:500;">0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom: 8px;">
+          <span style="font-size:12px; color:var(--muted);">Total Output Tokens:</span>
+          <span id="statOutputTokens" style="font-size:12px; font-weight:500;">0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; border-top: 1px solid var(--subtle); padding-top: 8px;">
+          <span style="font-size:13px; font-weight:500;">Estimated Cost:</span>
+          <span id="statTotalCost" style="font-size:13px; font-weight:600; color:var(--ink);">$0.00</span>
+        </div>
+      </div>
+
+      <button id="resetUsageBtn" class="btn-secondary" style="width: 100%;">Reset Usage Counters</button>
+    </section>
+
+    <!-- Report Defaults Section -->
+    <section class="settings-section">
+      <h2 class="section-title"><span>Report </span><span class="faded">Defaults</span></h2>
+      
+      <div class="form-group">
+        <label>Default Currency</label>
+        <select id="currency" class="input-field">
+          <option value="INR">INR (₹)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Report Language</label>
+        <select id="language" class="input-field">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+        </select>
+      </div>
+
+      <div class="form-group toggle-group">
+        <label>
+          <input type="checkbox" id="includeAI" checked>
+          <span>Include AI Recommendations</span>
+        </label>
+      </div>
+
+      <div class="form-group toggle-group">
+        <label>
+          <input type="checkbox" id="includeComparison">
+          <span>Include Comparison vs Previous Period</span>
+        </label>
+      </div>
+
+      <div class="form-group toggle-group">
+        <label>
+          <input type="checkbox" id="enableWatermark">
+          <span>Enable Company Watermark</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Save Button -->
+    <div class="action-bar">
+      <button id="saveBtn" class="btn-primary">Save Settings</button>
+      <button id="resetBtn" class="btn-secondary">Reset to Defaults</button>
+    </div>
+
+    <div id="saveMessage" class="save-message" style="display:none;">Settings saved successfully!</div>
+  </div>
+
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/apiClient.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

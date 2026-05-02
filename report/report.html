@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grww Meta Report Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+  <!-- Floating Top Bar -->
+  <div class="top-bar">
+    <div class="bar-left">
+      <img src="../assets/logo-light.svg" alt="Grww Meta Report Creator" class="bar-logo" style="height: 24px; width: auto;" />
+      <span style="font-weight: 500; font-size: 14px; margin-left: 8px;">Grww Meta Report Creator</span>
+      <div style="height: 12px; width: 1px; background: var(--subtle); margin: 0 12px;"></div>
+      <span id="reportStatus">Preparing report...</span>
+    </div>
+    <div class="bar-right">
+      <button id="aiSuggestionsBtn" class="bar-btn suggest-trigger" disabled>✨ AI Suggestions</button>
+      <button id="chatBtn" class="bar-btn chat-trigger">💬 Chat with Data</button>
+      <button id="editNotesBtn" class="bar-btn" disabled>✎ Edit Notes</button>
+      <button id="downloadBtn" class="bar-btn primary" disabled>Download PDF</button>
+    </div>
+  </div>
+
+  <!-- AI Suggestions Modal -->
+  <div class="ai-suggest-overlay" id="aiSuggestOverlay" style="display:none;">
+    <div class="ai-suggest-modal">
+      <div class="ai-suggest-header">
+        <div>
+          <h2 class="ai-suggest-title">✨ AI Ad Critique</h2>
+          <p class="ai-suggest-subtitle">Million-dollar ad strategist analysis</p>
+        </div>
+        <button class="ai-suggest-close" id="aiSuggestClose">✕</button>
+      </div>
+      <div class="ai-suggest-body" id="aiSuggestBody">
+        <div class="ai-suggest-loading" id="aiSuggestLoading">
+          <div class="spinner"></div>
+          <p>Running deep analysis across all KPIs...</p>
+        </div>
+        <div class="ai-suggest-content" id="aiSuggestContent" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="report-loading-screen" id="reportLoadingScreen">
+    <div class="report-loading-card">
+      <div class="spinner"></div>
+      <h2>Building your report</h2>
+      <p id="insightsLoadingStage">Loading dataset and detecting fields...</p>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="insightsProgressFill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="insightsProgressLabel">0%</span>
+        <span>Please wait while analysis finishes.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Report -->
+  <div class="report-wrapper" id="reportWrapper">
+    <!-- PAGE 1: COVER -->
+    <div class="page page-cover" id="page1">
+      <div class="cover-grid-bg"></div>
+
+      <!-- TOP BAR -->
+      <div class="cover-top">
+        <div class="cover-logo-area">
+          <div class="cover-logo-box">
+            <img id="coverLogo" src="../assets/logo-dark.svg" alt="Grww Meta Report Creator">
+          </div>
+          <span class="cover-agency" id="coverpreparedBy">Agency Name</span>
+        </div>
+        <div class="cover-badge">Performance Report</div>
+      </div>
+
+      <!-- TITLE AREA -->
+      <div class="cover-center">
+        <p class="cover-eyebrow">01 — Monthly Performance Report</p>
+        <h1 class="cover-title">
+          <span class="hs">Meta Ads<br>Report </span>
+          <span class="hf">for<br><span id="coverClientName">Client Name</span></span>
+        </h1>
+        <div class="cover-meta">
+          <div class="cover-meta-item">
+            <label>Report Period</label>
+            <span id="coverPeriod">January 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="cover-bottom">
+        <span class="cover-bottom-left">Confidential</span>
+        <span class="cover-bottom-right" id="coverContactInfo">www.example.com · hello@example.com</span>
+      </div>
+
+      <!-- ISOMETRIC ILLUSTRATION (From User Snippet) -->
+      <svg style="position:absolute;bottom:0;right:0;width:380px;opacity:0.12;" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(255,255,255,0.5)" stroke-width="0.6" stroke-dasharray="1 8">
+          <line x1="0" y1="140" x2="380" y2="140"/><line x1="0" y1="100" x2="380" y2="100"/><line x1="0" y1="180" x2="380" y2="180"/>
+          <line x1="190" y1="0" x2="190" y2="280"/><line x1="110" y1="0" x2="380" y2="200"/><line x1="0" y1="80" x2="270" y2="280"/>
+        </g>
+        <g stroke="rgba(255,255,255,0.9)" stroke-width="1.2" fill="none">
+          <rect x="60" y="160" width="28" height="80"/><line x1="60" y1="160" x2="72" y2="148"/><line x1="88" y1="160" x2="100" y2="148"/><line x1="72" y1="148" x2="100" y2="148"/>
+          <rect x="110" y="120" width="28" height="120"/><line x1="110" y1="120" x2="122" y2="108"/><line x1="138" y1="120" x2="150" y2="108"/><line x1="122" y1="108" x2="150" y2="108"/>
+          <rect x="160" y="90" width="28" height="150"/><line x1="160" y1="90" x2="172" y2="78"/><line x1="188" y1="90" x2="200" y2="78"/><line x1="172" y1="78" x2="200" y2="78"/>
+          <rect x="210" y="140" width="28" height="100"/><line x1="210" y1="140" x2="222" y2="128"/><line x1="238" y1="140" x2="250" y2="128"/><line x1="222" y1="128" x2="250" y2="128"/>
+          <rect x="260" y="100" width="28" height="140"/><line x1="260" y1="100" x2="272" y2="88"/><line x1="288" y1="100" x2="300" y2="88"/><line x1="272" y1="88" x2="300" y2="88"/>
+          <line x1="40" y1="240" x2="330" y2="240" stroke-dasharray="4 4" stroke-width="0.8" stroke="rgba(255,255,255,0.3)"/>
+          <line x1="340" y1="200" x2="340" y2="80"/><polyline points="334,96 340,78 346,96"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PAGE 2: KPI SUMMARY -->
+    <div class="page page-kpi" id="page2">
+      <p class="page-eyebrow">02 — Executive Summary</p>
+      <h2 class="page-title"><span class="hs">Campaign </span><span class="hf">Performance Overview</span></h2>
+
+      <div class="ai-slide-note" id="executiveSummaryNarrative"></div>
+
+      <div class="kpi-grid kpi-grid-pairs">
+        <!-- Row 1: Spend + ROAS -->
+        <div class="kpi-card">
+          <p class="kpi-label">Total Spend</p>
+          <p class="kpi-value" id="summarySpend">0</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">ROAS</p>
+          <p class="kpi-value" id="summaryRoas">—</p>
+        </div>
+
+        <!-- Row 2: Reach + Impressions side by side -->
+        <div class="kpi-card light">
+          <p class="kpi-label">Total Reach</p>
+          <p class="kpi-value" id="summaryReach">0</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">Impressions</p>
+          <p class="kpi-value" id="summaryImpressions">0</p>
+        </div>
+
+        <!-- Row 3: Results + Clicks -->
+        <div class="kpi-card">
+          <p class="kpi-label">Results</p>
+          <p class="kpi-value" id="summaryConversions">0</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">Link Clicks</p>
+          <p class="kpi-value" id="summaryClicks">0</p>
+        </div>
+
+        <!-- Row 4: CPC + CTR side by side -->
+        <div class="kpi-card light">
+          <p class="kpi-label">Avg CPC</p>
+          <p class="kpi-value" id="summaryAvgCpc">—</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">Avg CTR</p>
+          <p class="kpi-value" id="summaryCtr">—</p>
+        </div>
+
+        <!-- Row 5: Frequency + CPM -->
+        <div class="kpi-card light">
+          <p class="kpi-label">Avg Frequency</p>
+          <p class="kpi-value" id="summaryFrequency">—</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">CPM</p>
+          <p class="kpi-value" id="summaryCpm">—</p>
+        </div>
+
+        <!-- Row 6: Social Growth -->
+        <div class="kpi-card light">
+          <p class="kpi-label">Instagram Follows</p>
+          <p class="kpi-value" id="summaryFollows">0</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">Profile Visits</p>
+          <p class="kpi-value" id="summaryProfileVisits">0</p>
+        </div>
+
+        <!-- Row 7: Engagement -->
+        <div class="kpi-card light">
+          <p class="kpi-label">Post Shares</p>
+          <p class="kpi-value" id="summaryPostShares">0</p>
+        </div>
+        <div class="kpi-card light">
+          <p class="kpi-label">Post Engagements</p>
+          <p class="kpi-value" id="summaryPostEngagements">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: CAMPAIGN TABLE -->
+    <div class="page page-table" id="page3">
+      <p class="page-eyebrow">03 — Campaign Breakdown</p>
+      <h2 class="page-title"><span class="hs">Which campaigns </span><span class="hf">performed</span></h2>
+
+      <div class="ai-slide-note" id="campaignBreakdownNarrative"></div>
+
+      <div class="table-wrap">
+        <table class="campaign-table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="no-print" style="margin-top:20px;display:flex;gap:24px;align-items:center;">
+        <span style="font-family:var(--fu);font-size:9px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">Note:</span>
+        <span style="font-family:var(--fu);font-size:10px;font-weight:300;color:var(--muted);">Click any column header to sort. Sorted by Results by default.</span>
+      </div>
+    </div>
+
+    <!-- PAGE 3B: AD PERFORMANCE (shown only if ad-level data exists) -->
+    <div class="page page-table" id="pageAdPerformance" style="display:none;">
+      <p class="page-eyebrow" id="adPageEyebrow">03B — Ad Performance</p>
+      <h2 class="page-title"><span class="hs">Which ads </span><span class="hf">performed</span></h2>
+
+      <div class="ai-slide-note" id="adPerformanceNarrative"></div>
+
+      <div class="table-wrap">
+        <table class="campaign-table ad-performance-table">
+          <thead id="adTableHead"></thead>
+          <tbody id="adTableBody"></tbody>
+        </table>
+      </div>
+      <div class="no-print" style="margin-top:20px;display:flex;gap:24px;align-items:center;">
+        <span style="font-family:var(--fu);font-size:9px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">Note:</span>
+        <span style="font-family:var(--fu);font-size:10px;font-weight:300;color:var(--muted);">Click any column header to sort. Badge shows creative type.</span>
+      </div>
+    </div>
+
+    <!-- PAGE 4: AI INSIGHTS -->
+    <div class="page page-insights" id="page4">
+      <p class="page-eyebrow">04 — AI Analysis</p>
+      <h2 class="page-title"><span class="hs">Insights & </span><span class="hf">Recommendations</span></h2>
+
+      <div class="insights-loading" id="insightsLoading" style="display:none;"></div>
+
+      <div class="insights-grid" id="insightsContainer">
+        <!-- WHAT WORKED -->
+        <div class="insight-block">
+          <p class="insight-num">01 · What Worked</p>
+          <h3 class="insight-heading">Areas of Strength</h3>
+          <p class="insight-body" id="insightWhatWorked"></p>
+          <textarea class="insight-edit" id="editWhatWorked" style="display:none;"></textarea>
+        </div>
+        <!-- WHAT NEEDS ATTENTION -->
+        <div class="insight-block">
+          <p class="insight-num">02 · Needs Attention</p>
+          <h3 class="insight-heading" style="color:var(--subtle)">Areas for Improvement</h3>
+          <p class="insight-body" id="insightNeedsAttention"></p>
+          <textarea class="insight-edit" id="editNeedsAttention" style="display:none;"></textarea>
+        </div>
+        <!-- RECOMMENDED ACTIONS -->
+        <div class="insight-block full-width">
+          <p class="insight-num">03 · Recommended Actions</p>
+          <h3 class="insight-heading">Next month's steps</h3>
+          <p class="insight-body" id="insightNextSteps"></p>
+          <textarea class="insight-edit" id="editNextSteps" style="display:none;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: FOOTER / CLOSE -->
+    <div class="page page-footer" id="page5">
+      <p class="page-eyebrow">05 — Closing</p>
+
+      <div class="footer-center">
+        <div class="footer-logo-big">
+          <img id="closingLogo" src="../assets/logo-dark.svg" alt="Grww Meta Report Creator">
+        </div>
+        <h2 class="footer-agency-name" id="closingAgency">Your Agency Name</h2>
+        <p class="footer-tagline" id="closingTagline">Digital Marketing Solutions</p>
+        <p class="footer-contact" id="closingContactInfo">
+          www.example.com · hello@example.com
+        </p>
+      </div>
+      
+      <div class="footer-custom-content" style="width: 100%; max-width: 600px; margin: 0 auto 40px auto; text-align: center;">
+        <div id="customContentDisplay" class="custom-content-display"></div>
+        <textarea id="editCustomContent" class="insight-edit custom-content-edit" style="display:none; height: 120px; background: rgba(0,0,0,0.02); border: 1px solid var(--subtle); color: var(--ink);" placeholder="Add custom text or HTML (e.g., <img src='...'>)"></textarea>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer" id="closingFooterNote">
+          Thank you for reviewing this report. This report was auto-generated from CSV ad data.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ CHAT PANEL ═══ -->
+  <div id="chatPanel" class="chat-panel" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-ai-dot"></div>
+        <div>
+          <p class="chat-header-title">Chat with your Data</p>
+          <p class="chat-header-sub" id="chatDataLabel">No data loaded</p>
+        </div>
+      </div>
+      <button id="chatCloseBtn" class="chat-close" aria-label="Close chat">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Welcome message -->
+      <div class="chat-msg ai">
+        <div class="chat-bubble">
+          <p>👋 Hi! I'm your AI data analyst. Ask me anything about your ad performance — or type <code>/help</code> to see suggested prompts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions tray (shown on /help) -->
+    <div class="chat-suggestions" id="chatSuggestions" style="display:none;">
+      <p class="suggestions-label">Suggested Prompts</p>
+      <div class="suggestions-grid" id="suggestionsGrid"></div>
+    </div>
+
+    <form class="chat-input-row" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        class="chat-input"
+        placeholder="Ask about your campaigns… or type /help"
+        autocomplete="off"
+      >
+      <button type="submit" class="chat-send" id="chatSend" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Chat backdrop -->
+  <div id="chatBackdrop" class="chat-backdrop" style="display:none;"></div>
+
+  <script src="../lib/jspdf.umd.min.js"></script>
+  <script src="../lib/html2canvas.min.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/csvParser.js"></script>
+  <script src="../utils/apiClient.js"></script>
+  <script src="../utils/pdfExport.js"></script>
+  <script src="chatWithData.js"></script>
+  <script src="report.js"></script>
+
+</body>
+</html>

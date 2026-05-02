@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grww Meta Report Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-content">
+      <div class="branding">
+        <img src="../assets/logo-light.svg" alt="Grww Meta Report Creator" class="logo" />
+        <span class="app-title">Grww Meta Report Creator</span>
+      </div>
+      <div class="spacer"></div>
+      <button class="top-btn expert-btn" id="chatExpertBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z"/></svg>
+        Meta Ad Expert
+      </button>
+      <button class="top-btn help-btn" id="helpBtn">? Help</button>
+      <a href="#settings" class="top-btn settings-btn">⚙ Settings</a>
+    </div>
+  </header>
+
+  <!-- Help Modal -->
+  <div class="help-overlay" id="helpOverlay" style="display:none;">
+    <div class="help-modal">
+      <div class="help-modal-header">
+        <div>
+          <h2 class="help-modal-title">How to export CSV from Meta</h2>
+          <p class="help-modal-subtitle">Follow these steps in Ads Manager</p>
+        </div>
+        <button class="help-modal-close" id="helpClose">✕</button>
+      </div>
+      <div class="help-modal-body">
+        <div class="guide-step">
+          <div class="guide-step-header">
+            <div class="guide-step-number">1</div>
+            <h3>Open Ads Manager → Campaigns</h3>
+          </div>
+          <div class="guide-step-content">
+            <p>Go to <strong>ads.facebook.com</strong> → Click <strong>Ads Manager</strong> → Select <strong>Campaigns</strong> from the sidebar</p>
+            <div class="mock-browser">
+              <div class="mock-url">ads.facebook.com/adsmanager</div>
+              <div class="mock-content">
+                <div class="mock-sidebar"><div class="mock-item">Campaigns ←</div></div>
+                <div class="mock-table">Campaign data table...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="guide-step-header">
+            <div class="guide-step-number">2</div>
+            <h3>Select your date range</h3>
+          </div>
+          <div class="guide-step-content">
+            <p>Use the calendar picker at the top to select the reporting period, then click <strong>Apply</strong></p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="guide-step-header">
+            <div class="guide-step-number">3</div>
+            <h3>Export the table as CSV</h3>
+          </div>
+          <div class="guide-step-content">
+            <p>Click <strong>"Export"</strong> in the top-right → choose <strong>"Export Table Data"</strong> → select <strong>CSV</strong></p>
+            <p class="guide-note">Keep all columns selected. The app automatically detects which fields are present.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Recent Reports</h2>
+      </div>
+      <div class="sidebar-history" id="reportHistoryList">
+        <!-- History items will be injected here -->
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+      <div class="container">
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step-item active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-label">Client Info</div>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step-item" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-label">Generate</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Client Info -->
+      <section class="step-section active" id="step-1">
+        <div class="step-header">
+          <h1>Who is this report for?</h1>
+          <p>Enter the client details to personalize the report</p>
+        </div>
+
+        <form class="form-section">
+          <div class="form-group">
+            <label for="client-name">Client / Account Name</label>
+            <input 
+              type="text" 
+              id="client-name" 
+              class="input-field"
+              placeholder="e.g., Acme Corporation"
+              required
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="period-type">Report Period</label>
+              <select id="period-type" class="input-field">
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="custom">Custom Date Range</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="period-value">Month & Year</label>
+              <input 
+                type="month" 
+                id="period-value" 
+                class="input-field"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency" class="input-field">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-primary" id="next-step-1">
+              Continue →
+            </button>
+          </div>
+
+
+        </form>
+      </section>
+
+      <!-- Step 2: Upload & Generate (was step 3) -->
+      <section class="step-section" id="step-2">
+        <div class="step-header">
+          <h1>Upload & generate</h1>
+          <p>Drop your CSV to create a professional report</p>
+        </div>
+
+        <form class="form-section" id="upload-form">
+          <!-- CSV Upload Zone -->
+          <div class="form-group">
+            <label>Meta Ads CSV File <span class="csv-counter" id="csvCounter">0/1</span> <span class="help-inline" id="helpInline">How to export?</span></label>
+            <div class="csv-upload" id="csv-upload-zone">
+              <div class="upload-icon">📄</div>
+              <h3>Drag your CSV here</h3>
+              <p>or click to browse · 1 file only</p>
+              <p class="upload-hint">Exported from Meta Ads Manager</p>
+              <input 
+                type="file" 
+                id="csv-file-input" 
+                class="file-input-hidden"
+                accept=".csv"
+                style="display: none;"
+              >
+            </div>
+            <div id="upload-error" class="error-message" style="display: none;"></div>
+            <div id="file-list" class="file-list" style="display:none;"></div>
+          </div>
+
+          <!-- Metrics Preview -->
+          <div id="metrics-preview" class="metrics-preview" style="display: none;">
+            <h3>Dataset Preview</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                  <div class="metric-label">Rows</div>
+                  <div class="metric-value" id="metric-spend">—</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Columns</div>
+                  <div class="metric-value" id="metric-roas">—</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Numeric</div>
+                  <div class="metric-value" id="metric-impressions">—</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Text</div>
+                  <div class="metric-value" id="metric-ctr">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Button -->
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="back-step-2">← Back</button>
+            <button type="submit" class="btn-primary" id="generate-btn" disabled>
+              Generate Report →
+            </button>
+          </div>
+        </form>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-state" style="display: none;">
+          <div class="spinner"></div>
+          <h3>Generating Report...</h3>
+          <p id="loading-stage-text">Preparing your dataset...</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="loading-progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="loading-progress-label">0%</span>
+            <span>Parsing CSV → Saving → Opening report</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="modal-btn secondary">Cancel</button>
+        <button id="modalConfirm" class="modal-btn primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/csvParser.js"></script>
+  <script src="../utils/apiClient.js"></script>
+  <script src="../utils/brandedModal.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

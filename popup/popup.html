@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grww Meta Report Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <img src="../assets/logo-light.svg" alt="Grww Meta Report Creator" class="logo">
+      <h1 class="app-name">Grww Meta Report Creator</h1>
+      <p class="eyebrow">by Grww</p>
+    </div>
+
+    <!-- Report Info Bar -->
+    <div class="report-info">
+      <div class="form-group">
+        <label>Client / Account Name</label>
+        <input type="text" id="clientName" placeholder="Enter name" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label>Report Period</label>
+        <select id="periodType" class="input-field">
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+
+      <!-- Monthly/Quarterly Options -->
+      <div id="monthlyOptions" class="form-group">
+        <label>Month & Year</label>
+        <input type="month" id="monthPicker" class="input-field">
+      </div>
+
+      <div id="quarterlyOptions" class="form-group" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>Quarter</label>
+            <select id="quarterPicker" class="input-field">
+              <option value="Q1">Q1</option>
+              <option value="Q2">Q2</option>
+              <option value="Q3">Q3</option>
+              <option value="Q4">Q4</option>
+            </select>
+          </div>
+          <div>
+            <label>Year</label>
+            <input type="number" id="yearPicker" class="input-field" min="2020" max="2030">
+          </div>
+        </div>
+      </div>
+
+      <div id="customOptions" class="form-group" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>From</label>
+            <input type="date" id="fromDate" class="input-field">
+          </div>
+          <div>
+            <label>To</label>
+            <input type="date" id="toDate" class="input-field">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSV Upload Zone -->
+    <div class="csv-upload" id="csvUploadZone">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7-7 7 7"/>
+      </svg>
+      <p class="upload-text">Drop your CSV here</p>
+      <p class="upload-subtext">The app will infer the relevant columns automatically</p>
+      <input type="file" id="csvFile" accept=".csv" style="display:none;">
+    </div>
+
+    <!-- File Status -->
+    <div id="fileStatus" style="display:none;" class="file-status">
+      <p class="status-text" id="statusText"></p>
+      <button id="clearFile" class="clear-btn">Clear</button>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" style="display:none;" class="error-banner">
+      <p id="errorText"></p>
+      <button id="retryBtn" class="retry-btn">Retry</button>
+    </div>
+
+    <!-- Metrics Preview -->
+    <div id="metricsPreview" style="display:none;" class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">SPEND</span>
+        <span class="metric-value" id="metricSpend">₹0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">ROAS</span>
+        <span class="metric-value" id="metricRoas">0.0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">CTR</span>
+        <span class="metric-value" id="metricCtr">0.0%</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">CPA</span>
+        <span class="metric-value" id="metricCpa">₹0</span>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button id="generateBtn" class="btn-primary" disabled>Generate Report →</button>
+      <button id="settingsBtn" class="btn-secondary settings-btn">Settings</button>
+    </div>
+
+    <!-- Onboarding Overlay -->
+    <div id="onboardingOverlay" style="display:none;" class="onboarding-overlay">
+      <div class="onboarding-card">
+        <h2>First Time Setup</h2>
+        <div class="step active">
+          <div class="step-num">1</div>
+          <p>Open your source app and export the full table as <strong>CSV</strong></p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Keep all columns in the export so the analyzer has full context</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p>Drop the CSV here and click <strong>Generate Report</strong></p>
+        </div>
+        <button id="dismissOnboarding" class="btn-primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/csvParser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
