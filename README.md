@@ -24,8 +24,12 @@ Transform your Meta Ads Manager CSV exports into **beautiful, professional repor
 ## 🚀 How to Use
 
 ### 1. **Install the Extension**
-   - Add to Chrome from this listing
-   - Click the extension icon (Ctrl+Shift+M)
+   - Clone or download this repo (`Code` → `Download ZIP`, then unzip)
+   - Open `chrome://extensions` and turn on **Developer mode** (top right)
+   - Click **Load unpacked** and select the project folder (the one with `manifest.json`)
+   - Pin it from the puzzle icon, then click the extension icon or press `Ctrl+Shift+M`
+
+   To update, pull the latest changes and hit the reload icon on the extension card.
 
 ### 2. **Configure Your AI Provider**
    - Open **Settings**
